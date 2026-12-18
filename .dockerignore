@@ -4,9 +4,10 @@ __pycache__/
 
 .venv/
 venv/
-
 .git/
 .gitignore
+.env
+.env.*
 
 *.wav
 *.mp3

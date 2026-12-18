@@ -4,8 +4,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PORT=10000 \
+    ASR_ENGINE=hybrid \
+    GROQ_MODEL=whisper-large-v3-turbo \
+    GROQ_LANGUAGE=en \
+    GROQ_TIMEOUT_SECONDS=25 \
     VOSK_MODEL_PATH=/opt/vosk-model \
-    PRELOAD_MODEL=1
+    PRELOAD_MODEL=auto
 
 ARG VOSK_MODEL_URL=https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
 ARG VOSK_MODEL_DIR=vosk-model-small-en-us-0.15
@@ -37,7 +41,7 @@ RUN python -m pip install --upgrade pip \
 
 
 # ============================================================
-# DOWNLOAD VOSK SMALL ENGLISH MODEL
+# DOWNLOAD VOSK SMALL ENGLISH MODEL (FALLBACK)
 # ============================================================
 
 RUN curl \
